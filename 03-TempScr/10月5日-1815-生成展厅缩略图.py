@@ -14,7 +14,7 @@ TMP = r"C:\Users\mypra\AppData\Local\Temp\pel-thumbs"
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 
 SLUGS = [
-    "gpt-6-2-astra",
+    "gemini-4-neon",
 ]
 
 # 虚拟时间点（毫秒），逐帧推进以抓取不同动画时刻
