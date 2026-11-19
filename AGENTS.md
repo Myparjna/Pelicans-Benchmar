@@ -29,11 +29,11 @@
 ## 1. 目录结构
 
 ```
-index.html            展厅首页（计数文案「51 个模型/版本生成效果对比」+「更新至 YYYY-MM-DD」需手工维护）
-sites-data.js         唯一数据源：window.SITES（51 条 2D）+ window.SITES_3D（12 条 3D），合计 63 个 slug
+index.html            展厅首页（计数文案「52 个模型/版本生成效果对比」+「更新至 YYYY-MM-DD」需手工维护）
+sites-data.js         唯一数据源：window.SITES（52 条 2D）+ window.SITES_3D（12 条 3D），合计 64 个 slug
 assets/app.js         展厅逻辑（筛选/搜索/打分/查看器/2D-3D 切换）
 assets/style.css      样式（浅色主题）
-sites/                部署用的页面副本（63 个 = 51 + 12），命名 <slug>.html
+sites/                部署用的页面副本（64 个 = 52 + 12），命名 <slug>.html
 thumbs/               缩略图 <slug>.png + <slug>.webp
 models/               模型原件归档（2D，按 slug 命名），不参与部署
 models/3d/            体素版本原件，不参与部署
@@ -76,9 +76,11 @@ const CATEGORY_BANDS = [
 
 被配对的分类合并进同一行网格（`.band-group`），标题各在自己卡片上方。要改分组就改这个常量，不要动渲染函数。
 
+- **2026-11-19 起数组首个分类为 `Gemini`**（排在 `GPT` / OpenAI ChatGPT 之前），组内首位为 `gemini-4-neon`。分类展示顺序完全由 `sites-data.js` 数组里对象出现的先后决定，筛选 chip 与查看器翻页顺序同源；改分类顺序只重排数组即可，不必动 `CATEGORY_BANDS`。
+
 ### 评分
 
-- 默认基线在 `assets/app.js` 的 `DEFAULT_RATINGS`（2D 51 条，其中 `hy4`=10 分、`hy4-preview`=8 分、`gemini-4-hydrogen`=10 分；3D 暂未设基线）。
+- 默认基线在 `assets/app.js` 的 `DEFAULT_RATINGS`（2D 52 条，其中 `hy4`=10 分、`hy4-preview`=8 分、`gemini-4-hydrogen`=10 分、`gemini-4-neon`=10 分；3D 暂未设基线）。
 - 用户打分存 `localStorage` 键 `peilika_ratings_v1`。
 - ⚠️ `loadRatings()` 是 `Object.assign({}, DEFAULT_RATINGS, localStorage)`，**本机旧值会盖掉新基线**。改了 `DEFAULT_RATINGS` 后本机看不到变化是正常的，用无痕窗口或清该键验证。
 
@@ -86,7 +88,7 @@ const CATEGORY_BANDS = [
 
 ## 3. 2D / 3D 两套数据集与渲染约定
 
-- `window.SITES`（51 条，平面动画版）与 `window.SITES_3D`（12 条，体素场景版）是**两个独立数组**，slug 分别以普通名称和 `3d-` 前缀区分。
+- `window.SITES`（52 条，平面动画版）与 `window.SITES_3D`（12 条，体素场景版）是**两个独立数组**，slug 分别以普通名称和 `3d-` 前缀区分。
 - 顶部「2D / 3D」按钮（`.mode-switch` / `.mode-btn[data-mode]`）切换时，卡片、缩略图、分类、提示词文案、查看器与计数全部同步切换（`applyMode()`）。
 - 3D 提示词原文：**「使用体素建模。生成一个鹈鹕白天骑自行车的网页场景，要求兼容手机竖屏与电脑横屏显示。而且每过5秒进行晴天-阴天-雨天-晴天的天气自动切换。不使用任何skills。给我html」**
 - 2D 提示词原文（2026-11-13 更新）：**「生成一个鹈鹕白天骑自行车的网页动画，单个html文件给我，要求能自适应网页宽度，兼容手机竖屏与电脑横屏显示。每过5秒进行晴天-阴天-雨天-晴天的天气自动切换。不使用任何skills。也不派任何subagent进行codereviwer。单个文件+时间命名好给我。告诉我绝对路径。」**
@@ -96,7 +98,7 @@ const CATEGORY_BANDS = [
 
 - `renderGallery()` 先铺「分类标题 + 空网格」骨架，卡片 HTML 字符串与 DOM 插入都按 `requestAnimationFrame` 每帧 8 张进行（`RENDER_BATCH`）；`renderToken` 代次取消旧批次，快速筛选/切换时不会串插。
 - 卡片交互走 `root` 上的事件委托（click / keydown / pointerover），新插入的卡片无需逐个绑定监听器。评分交互仍按批次对新卡片调用 `bindRatings(card)`。
-- 静态缩略图：前 6 张 `loading="eager" fetchpriority="high"`，其余 `loading="lazy"`；全部 `decoding="async"` 并带 `width/height`。动画 WebP 在卡片 HTML 中直接带 `src`、`loading="eager"`、`fetchpriority="low"`，页面加载后自动加载并循环播放，不再依赖 hover。63 张动画 WebP 统一 **640×400 / 130ms / loop=0**，帧数按素材自适应 **7~36 帧**（长序列取前段连续帧，相邻帧按像素差自适应补帧，单帧跳变受 `MAX_STEP=2.5` 约束），合计 **7.32 MB**（原始 12.12 MB）。`.thumb-anim` 叠加 `thumb-drift` **14s** 往返极轻微推镜（`scale 1→1.012`，CSS 合成层 60fps 插值），让源页面本身无动画的预览也有连续运动；`prefers-reduced-motion` 下自动关闭。hover 放大作用于 `.thumb-wrap` 容器，避免与动画的 `transform` 冲突。评分预置表 `DEFAULT_RATINGS` 含 `gpt-6-2-astra: 10`；用户在 localStorage 手动改过/清过的分数优先。
+- 静态缩略图：前 6 张 `loading="eager" fetchpriority="high"`，其余 `loading="lazy"`；全部 `decoding="async"` 并带 `width/height`。动画 WebP 在卡片 HTML 中直接带 `src`、`loading="eager"`、`fetchpriority="low"`，页面加载后自动加载并循环播放，不再依赖 hover。64 张动画 WebP 统一 **640×400 / 130ms / loop=0**，帧数按素材自适应 **7~36 帧**（长序列取前段连续帧，相邻帧按像素差自适应补帧，单帧跳变受 `MAX_STEP=2.5` 约束），合计 **7.46 MB**（原始 12.12 MB）。`.thumb-anim` 叠加 `thumb-drift` **14s** 往返极轻微推镜（`scale 1→1.012`，CSS 合成层 60fps 插值），让源页面本身无动画的预览也有连续运动；`prefers-reduced-motion` 下自动关闭。hover 放大作用于 `.thumb-wrap` 容器，避免与动画的 `transform` 冲突。评分预置表 `DEFAULT_RATINGS` 含 `gpt-6-2-astra: 10`、`gemini-4-neon: 10`；用户在 localStorage 手动改过/清过的分数优先。
 - `.site-card` 用 `content-visibility: auto` + `contain-intrinsic-size: auto 340px` 跳过视口外绘制。
 - 搜索输入 120ms 防抖；分类 chip 点击只切换 `active`，不重建 chip DOM；`<head>` 对 jsDelivr 有 `preconnect`。
 - 原始抓帧备份质量参差：重编码前须逐帧检查源帧，剔除天气切换瞬间的全白帧，并确认抓帧区域包含主体插画。`gpt-6-1-sol` 与 `gpt-5-6-luna-codex` 的坏帧已于 2026-11-19 用 `1119-1645`（重抓帧）+ `1119-1650`（重建备份与正式动图）修复；备份目录 `02-TempFiles/backup-webp-1118-1720/` 不在版本控制内，全量重编码前需确认这两个备份仍是 1280×900 / 8 帧的新版本。
@@ -149,7 +151,7 @@ bash 04-OpsDev/deploy-pages.sh
 
 ### CDP 校验
 
-一次性 CDP 脚本放 `03-TempScr/`，用系统 Chrome 起带 `--remote-debugging-port=9303`（或 9304/9305/9306/9307/9308，其中 9307 为 2026-11-04 与 2026-11-13 两次收录校验所用端口，9308 为 2026-11-19 两张动图修复验收所用端口）；每个实例按端口配独立 `userDataDir`，同端口的后续任务可复用该目录。脚本通过 WebSocket `Runtime.evaluate` 读 DOM。
+一次性 CDP 脚本放 `03-TempScr/`，用系统 Chrome 起带 `--remote-debugging-port=9303`（或 9304/9305/9306/9307/9308/9309，其中 9307 为 2026-11-04 与 2026-11-13 两次收录校验所用端口，9308 为 2026-11-19 两张动图修复验收所用端口，9309 为 2026-11-19 Gemini 4 Neon 收录验收所用端口）；每个实例按端口配独立 `userDataDir`，同端口的后续任务可复用该目录。脚本通过 WebSocket `Runtime.evaluate` 读 DOM。
 注意卡片缩略图是懒加载：**必须先 `scrollIntoView` 再判断 `img.complete && naturalWidth > 0`**，否则会误报「未加载」。
 使用 Node 22 原生 `WebSocket` 时，事件监听走 `addEventListener`（无 `.on` 方法），不要沿用 `ws` 包的 `ws.on('message', ...)` 写法；此经验来自 2026-11-04 的 `03-TempScr/1104-1409-hy4正式版收录校验.js`。
 查看器当前页要读 `.viewer-frame-doc.is-current`（三帧轮转中的当前帧），不要直接取 `#viewerIframe`；翻页按钮 ID 为 `#btnNext` / `#btnPrev`。此经验来自 2026-11-13 的 `03-TempScr/1113-2128-查看器真实点击补测.js`（真实鼠标点击验证）。

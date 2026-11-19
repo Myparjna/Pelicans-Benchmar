@@ -33,13 +33,13 @@ bash 04-OpsDev/deploy-pages.sh
 4. 确认项目存在：Cloudflare Dashboard → Workers & Pages → 项目 `peilika` 存在（首次没有则 `wrangler pages project create peilika`）。
 5. 准备 Chrome：截图/校验依赖 `C:\Program Files\Google\Chrome\Application\chrome.exe`。
 6. 准备缩略图环境：`uv pip install --python <venv> pillow`（仅重生成缩略图时需要）。
-7. 起本地服务验证：`python -m http.server 8137 --bind 127.0.0.1`，打开 `http://127.0.0.1:8137/index.html` 确认 51 张卡片（2D 模式；切到 3D 模式为 12 张）、无裂图。
+7. 起本地服务验证：`python -m http.server 8137 --bind 127.0.0.1`，打开 `http://127.0.0.1:8137/index.html` 确认 52 张卡片（2D 模式；切到 3D 模式为 12 张）、无裂图。
 8. 部署：`bash 04-OpsDev/deploy-pages.sh`。
 9. 线上验收（**必须校验 content-type，不能只看状态码**）：
    ```bash
    curl -s -o /dev/null -w "%{http_code} %{content_type}\n" -L https://peilika.pages.dev/
    curl -s -o /dev/null -w "%{content_type}\n" -L https://peilika.pages.dev/thumbs/hy4-preview.webp   # 应为 image/webp
-   curl -s https://peilika.pages.dev/sites-data.js | grep -c '"slug"'                                  # 应为 63
+   curl -s https://peilika.pages.dev/sites-data.js | grep -c '"slug"'                                  # 应为 64
    ```
 10. 提交 git：`git add` 涉及文件后 `git commit -m "..."`；需要远端备份时执行 `git push origin main`（remote `origin` 已指向 `https://github.com/Myparjna/Pelicans-Benchmar.git`）。
 
@@ -99,3 +99,11 @@ bash 04-OpsDev/deploy-pages.sh
 - 动图改为保留原始帧 + 自适应补帧（`MAX_STEP=2.5`、130ms、640×400），体积 6.75 MB → 7.39 MB；`max>10` 的张数 20 → 6。CSS 推镜减弱为 14s / scale 1.012。`DEFAULT_RATINGS` 新增 `gpt-6-2-astra: 10`。
 - 线上核验：专属域与生产域首页 / app.js / style.css / 抽查 WebP 均 200 且 content-type 正确；线上 WebP 实测 640×400 / 26 帧 / 130ms / 3.38s；真实浏览器 51 张动图全部加载、Astra 卡片显示「10 分」5 颗满星、CSS 动画 14s 运行中、四张抽查卡片连续截屏无突变、console 与请求失败 0。
 - 报告见 `01-ProjectDoc/1119-1425-动图突变修复与评分更新报告.md`，证据 JSON 见 `1119-1430-评分与动图验收-本地.json` / `-线上.json`。
+
+## 2026-11-19 17:30 Gemini 4 Neon 收录与 Gemini 分组前置部署记录
+
+- 部署专属域 `https://63604b43.peilika.pages.dev`，上传 **6 个文件**（191 个已存在）：`index.html`、`sites-data.js`、`assets/app.js`、`sites/gemini-4-neon.html`、`thumbs/gemini-4-neon.png`、`thumbs/gemini-4-neon.webp`；生产域 `https://peilika.pages.dev` 同步生效。
+- 变更：2D 51 → **52** 条、合计 slug 63 → **64**；`DEFAULT_RATINGS` 新增 `gemini-4-neon: 10`；`window.SITES` 把 Gemini 整组（含新条目）提到数组最前，排在 GPT（OpenAI ChatGPT）之前；首页 title/meta/副标题计数 52，「更新至 2026-11-19」。
+- 线上核验：专属域首页 `text/html`、`sites-data.js` `application/javascript`（`"slug"` 64 次、首个为 `gemini-4-neon`）、新页面 `-L` 为 200 `text/html`（不带 `-L` 返回 308 属 clean URL 规范化）、新 PNG `image/png`（188815 B）、新 WebP `image/webp`（150998 B，MD5 与本地一致）、`app.js` 含 `'gemini-4-neon': 10`。生产域日期 2026-11-19、计数 52、slug 64、两张新图 content-type 正确。
+- 真实浏览器（CDP 9309，禁用缓存，本地 8137 与专属域各跑一遍）：52 张 2D 卡片、第一分类 Gemini / 第二分类 GPT、首张卡片 `gemini-4-neon`（10 分 / 5 满星）、chips 顺序 全部→Gemini→GPT→A/Claude→DeepSeek、静态 1280×900 与动图 640×400 均加载完成、查看器当前帧 `sites/gemini-4-neon.html`、2D→3D→2D 为 52/12/52、横向溢出 0、console 错误 0、失败请求 0。
+- 报告见 `01-ProjectDoc/1119-1730-Gemini4Neon收录与分组前置报告.md`，验收脚本 `03-TempScr/1119-1720-Gemini4Neon收录验收.js`，部署日志 `02-TempFiles/1119-1730-Gemini4Neon部署日志.txt`。
