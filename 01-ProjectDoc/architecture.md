@@ -14,7 +14,7 @@ flowchart LR
   CF --> IDX[index.html]
   IDX --> DATA[sites-data.js]
   IDX --> APP[assets/app.js + assets/style.css]
-  APP -->|iframe src| PAGE[sites/&lt;slug&gt;.html 62份原始产出]
+  APP -->|iframe src| PAGE[sites/&lt;slug&gt;.html 63份原始产出]
   APP -->|img| THUMB[thumbs/&lt;slug&gt;.png + .webp]
   APP -->|icon font| CDN[jsdelivr: Tabler Icons Webfont]
   U -->|localStorage| LS[(peilika_ratings_v1 评分)]
