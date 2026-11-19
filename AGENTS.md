@@ -96,9 +96,10 @@ const CATEGORY_BANDS = [
 
 - `renderGallery()` 先铺「分类标题 + 空网格」骨架，卡片 HTML 字符串与 DOM 插入都按 `requestAnimationFrame` 每帧 8 张进行（`RENDER_BATCH`）；`renderToken` 代次取消旧批次，快速筛选/切换时不会串插。
 - 卡片交互走 `root` 上的事件委托（click / keydown / pointerover），新插入的卡片无需逐个绑定监听器。评分交互仍按批次对新卡片调用 `bindRatings(card)`。
-- 静态缩略图：前 6 张 `loading="eager" fetchpriority="high"`，其余 `loading="lazy"`；全部 `decoding="async"` 并带 `width/height`。动画 WebP 在卡片 HTML 中直接带 `src`、`loading="eager"`、`fetchpriority="low"`，页面加载后自动加载并循环播放，不再依赖 hover。63 张动画 WebP 统一 **640×400 / 130ms / loop=0**，帧数按素材自适应 **7~36 帧**（长序列取前段连续帧，相邻帧按像素差自适应补帧，单帧跳变受 `MAX_STEP=2.5` 约束），合计 **7.39 MB**（原始 12.12 MB）。`.thumb-anim` 叠加 `thumb-drift` **14s** 往返极轻微推镜（`scale 1→1.012`，CSS 合成层 60fps 插值），让源页面本身无动画的预览也有连续运动；`prefers-reduced-motion` 下自动关闭。hover 放大作用于 `.thumb-wrap` 容器，避免与动画的 `transform` 冲突。评分预置表 `DEFAULT_RATINGS` 含 `gpt-6-2-astra: 10`；用户在 localStorage 手动改过/清过的分数优先。
+- 静态缩略图：前 6 张 `loading="eager" fetchpriority="high"`，其余 `loading="lazy"`；全部 `decoding="async"` 并带 `width/height`。动画 WebP 在卡片 HTML 中直接带 `src`、`loading="eager"`、`fetchpriority="low"`，页面加载后自动加载并循环播放，不再依赖 hover。63 张动画 WebP 统一 **640×400 / 130ms / loop=0**，帧数按素材自适应 **7~36 帧**（长序列取前段连续帧，相邻帧按像素差自适应补帧，单帧跳变受 `MAX_STEP=2.5` 约束），合计 **7.32 MB**（原始 12.12 MB）。`.thumb-anim` 叠加 `thumb-drift` **14s** 往返极轻微推镜（`scale 1→1.012`，CSS 合成层 60fps 插值），让源页面本身无动画的预览也有连续运动；`prefers-reduced-motion` 下自动关闭。hover 放大作用于 `.thumb-wrap` 容器，避免与动画的 `transform` 冲突。评分预置表 `DEFAULT_RATINGS` 含 `gpt-6-2-astra: 10`；用户在 localStorage 手动改过/清过的分数优先。
 - `.site-card` 用 `content-visibility: auto` + `contain-intrinsic-size: auto 340px` 跳过视口外绘制。
 - 搜索输入 120ms 防抖；分类 chip 点击只切换 `active`，不重建 chip DOM；`<head>` 对 jsDelivr 有 `preconnect`。
+- 原始抓帧备份质量参差：重编码前须逐帧检查源帧，剔除天气切换瞬间的全白帧，并确认抓帧区域包含主体插画。`gpt-6-1-sol` 与 `gpt-5-6-luna-codex` 的坏帧已于 2026-11-19 用 `1119-1645`（重抓帧）+ `1119-1650`（重建备份与正式动图）修复；备份目录 `02-TempFiles/backup-webp-1118-1720/` 不在版本控制内，全量重编码前需确认这两个备份仍是 1280×900 / 8 帧的新版本。
 - 排序与导出入口已于 2026-11-13 下线，`sortByRating` / `exportRatings()` / `rank-badge` 相关代码与样式已清理，不要重新引入。
 
 ---
@@ -130,6 +131,9 @@ for (const key of ['SITES','SITES_3D']) {
 "C:/Users/mypra/.workbuddy/binaries/python/envs/default/Scripts/python.exe" "03-TempScr/10月5日-1815-生成展厅缩略图.py"
 # 批量温和重编码全部动画 WebP（当前采用：自适应补帧限制单帧突变）
 "C:/Users/mypra/.workbuddy/binaries/python/envs/default/Scripts/python.exe" "03-TempScr/1119-1410-平滑重编码动图.py"
+# 修复单张异常动图：先跑 1119-1645 重抓完整帧到 02-TempFiles/regrab/，再跑 1119-1650 重建备份与 thumbs/
+"C:/Users/mypra/.workbuddy/binaries/python/envs/default/Scripts/python.exe" "03-TempScr/1119-1645-重抓两页动图帧.py"
+"C:/Users/mypra/.workbuddy/binaries/python/envs/default/Scripts/python.exe" "03-TempScr/1119-1650-重建两张异常动图.py"
 # 历史版本（按变化量重采样，已弃用，会放大帧间跳变）：03-TempScr/1118-1720-重编码动图.py
 
 # 部署 Cloudflare Pages
@@ -145,10 +149,11 @@ bash 04-OpsDev/deploy-pages.sh
 
 ### CDP 校验
 
-一次性 CDP 脚本放 `03-TempScr/`，用系统 Chrome 起带 `--remote-debugging-port=9303`（或 9304/9305/9306/9307，其中 9307 为 2026-11-04 与 2026-11-13 两次收录校验所用端口）；每个实例按端口配独立 `userDataDir`，同端口的后续任务可复用该目录。脚本通过 WebSocket `Runtime.evaluate` 读 DOM。
+一次性 CDP 脚本放 `03-TempScr/`，用系统 Chrome 起带 `--remote-debugging-port=9303`（或 9304/9305/9306/9307/9308，其中 9307 为 2026-11-04 与 2026-11-13 两次收录校验所用端口，9308 为 2026-11-19 两张动图修复验收所用端口）；每个实例按端口配独立 `userDataDir`，同端口的后续任务可复用该目录。脚本通过 WebSocket `Runtime.evaluate` 读 DOM。
 注意卡片缩略图是懒加载：**必须先 `scrollIntoView` 再判断 `img.complete && naturalWidth > 0`**，否则会误报「未加载」。
 使用 Node 22 原生 `WebSocket` 时，事件监听走 `addEventListener`（无 `.on` 方法），不要沿用 `ws` 包的 `ws.on('message', ...)` 写法；此经验来自 2026-11-04 的 `03-TempScr/1104-1409-hy4正式版收录校验.js`。
 查看器当前页要读 `.viewer-frame-doc.is-current`（三帧轮转中的当前帧），不要直接取 `#viewerIframe`；翻页按钮 ID 为 `#btnNext` / `#btnPrev`。此经验来自 2026-11-13 的 `03-TempScr/1113-2128-查看器真实点击补测.js`（真实鼠标点击验证）。
+复用旧 `userDataDir` 会读到磁盘缓存里的旧 CSS 与旧图片，验收前须 `Network.setCacheDisabled({cacheDisabled:true})` 或换独立 profile；线上并发加载 63 张动图时，截图前要显式轮询等待目标 `img.complete && naturalWidth>0` 并等待 `document.fonts.ready`。此经验来自 2026-11-19 的 `03-TempScr/1119-1700-两张动图修复验收.js`。
 
 ---
 
