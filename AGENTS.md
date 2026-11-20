@@ -54,7 +54,7 @@ models/3d/            体素版本原件，不参与部署
 
 1. **归档原件** → 复制到 `models/<slug>.html`（3D 走 `models/3d/`）。slug 必须 ASCII 小写、连字符分隔，例如 `kimi-k3-1-pro`、`gpt-6-1-terra`。**不允许**中文名/带日期的原始文件名留在根目录。
 2. **生成展厅副本** → 复制到 `sites/<slug>.html`（内容与原模型文件一致，`src` 指向这里）。
-3. **登记数据** → 在 `sites-data.js` 对应数组里加/改一条，字段：`file`（指向 `models/...`）、`slug`、`model`、`category`、以及 2D 条目的规格字段。`category` 必须是已有分类名之一，否则会新开一个分类 section。
+3. **登记数据** → 在 `sites-data.js` 对应数组里加/改一条，字段：`file`（指向 `models/...`）、`slug`、`model`、`category`、规格字段 `params` 与 `published`（发布时间，见下方「发布时间字段」），以及可选的 `thinking` / `env`。`category` 必须是已有分类名之一，否则会新开一个分类 section。
 4. **生成缩略图** → 改 `03-TempScr/10月5日-1815-生成展厅缩略图.py` 的 `SLUGS` 列表，跑一次。
 5. **同步首页文案** → `index.html` 里「N 个模型/版本」计数 + 「更新至 YYYY-MM-DD」日期 + `<title>` 与 meta description 的计数。**这一步最容易漏，每次增删条目都要改。**（曾因漏改被返工）
    - 若同时改了提示词，按 §3 的说明同步 `MODE_META` 与 `index.html` 四处静态文案。
@@ -83,6 +83,13 @@ const CATEGORY_BANDS = [
 - 默认基线在 `assets/app.js` 的 `DEFAULT_RATINGS`（2D 52 条，其中 `hy4`=10 分、`hy4-preview`=8 分、`gemini-4-hydrogen`=10 分、`gemini-4-neon`=10 分；3D 暂未设基线）。
 - 用户打分存 `localStorage` 键 `peilika_ratings_v1`。
 - ⚠️ `loadRatings()` 是 `Object.assign({}, DEFAULT_RATINGS, localStorage)`，**本机旧值会盖掉新基线**。改了 `DEFAULT_RATINGS` 后本机看不到变化是正常的，用无痕窗口或清该键验证。
+
+### 发布时间字段（2026-11-20 起）
+
+- `sites-data.js` 每条都有 `published`（`YYYY-MM-DD`），来源为 OpenRouter `https://openrouter.ai/api/v1/models` 的 `created`（UTC 上架/发布日期）。抓取缓存 `02-TempFiles/1120-0850-openrouter-models.json`（脚本在缓存缺失时会自动经 `http://127.0.0.1:7897` 重新抓取），映射脚本 `03-TempScr/1120-0900-替换为OpenRouter发布时间.py`，逐条依据见 `01-ProjectDoc/1120-0900-发布时间映射清单.json`。
+- 64 条中 **55 条精确匹配**、**6 条同系列佐证**（GPT-5.6 Codex 系列取 2026-07-09、Seed 2.1 Pro 取 2026-08-12、MiMo-V2.6 取 2026-09-21）、**3 条查不到**（`kimi-k2-8`、`seed-2-1-pro-0915`、`doubao-expert`）填「未公开」且卡片与查看器**不渲染**该徽标。
+- 卡片徽标 `发布 YYYY-MM-DD`（`.published-badge`），查看器同步（`#viewerPublished`）。旧的 `cutoff` / `.cutoff-badge` / 「截止」文案已全部移除，不要恢复。
+- `released` 字段是历史收录时间戳（部分条目混用了真实发布日期），界面不渲染，勿与 `published` 混淆；`params` 的破折号已于本轮统一成「未公开」。
 
 ---
 
@@ -151,11 +158,11 @@ bash 04-OpsDev/deploy-pages.sh
 
 ### CDP 校验
 
-一次性 CDP 脚本放 `03-TempScr/`，用系统 Chrome 起带 `--remote-debugging-port=9303`（或 9304/9305/9306/9307/9308/9309，其中 9307 为 2026-11-04 与 2026-11-13 两次收录校验所用端口，9308 为 2026-11-19 两张动图修复验收所用端口，9309 为 2026-11-19 Gemini 4 Neon 收录验收所用端口）；每个实例按端口配独立 `userDataDir`，同端口的后续任务可复用该目录。脚本通过 WebSocket `Runtime.evaluate` 读 DOM。
+一次性 CDP 脚本放 `03-TempScr/`，用系统 Chrome 起带 `--remote-debugging-port=9303`（或 9304/9305/9306/9307/9308/9309/9310，其中 9307 为 2026-11-04 与 2026-11-13 两次收录校验所用端口，9308 为 2026-11-19 两张动图修复验收所用端口，9309 为 2026-11-19 Gemini 4 Neon 收录验收所用端口，9310 为 2026-11-20 发布时间徽标验收所用端口）；每个实例按端口配独立 `userDataDir`，同端口的后续任务可复用该目录。脚本通过 WebSocket `Runtime.evaluate` 读 DOM。
 注意卡片缩略图是懒加载：**必须先 `scrollIntoView` 再判断 `img.complete && naturalWidth > 0`**，否则会误报「未加载」。
 使用 Node 22 原生 `WebSocket` 时，事件监听走 `addEventListener`（无 `.on` 方法），不要沿用 `ws` 包的 `ws.on('message', ...)` 写法；此经验来自 2026-11-04 的 `03-TempScr/1104-1409-hy4正式版收录校验.js`。
 查看器当前页要读 `.viewer-frame-doc.is-current`（三帧轮转中的当前帧），不要直接取 `#viewerIframe`；翻页按钮 ID 为 `#btnNext` / `#btnPrev`。此经验来自 2026-11-13 的 `03-TempScr/1113-2128-查看器真实点击补测.js`（真实鼠标点击验证）。
-复用旧 `userDataDir` 会读到磁盘缓存里的旧 CSS 与旧图片，验收前须 `Network.setCacheDisabled({cacheDisabled:true})` 或换独立 profile；线上并发加载 63 张动图时，截图前要显式轮询等待目标 `img.complete && naturalWidth>0` 并等待 `document.fonts.ready`。此经验来自 2026-11-19 的 `03-TempScr/1119-1700-两张动图修复验收.js`。
+复用旧 `userDataDir` 会读到磁盘缓存里的旧 CSS 与旧图片，验收前须 `Network.setCacheDisabled({cacheDisabled:true})` 或换独立 profile；线上并发加载 64 张动图时，截图前要显式轮询等待目标 `img.complete && naturalWidth>0` 并等待 `document.fonts.ready`。此经验来自 2026-11-19 的 `03-TempScr/1119-1700-两张动图修复验收.js`。
 
 ---
 
@@ -181,6 +188,7 @@ bash 04-OpsDev/deploy-pages.sh
 - [ ] 本文件（`AGENTS.md`）里的数据集/副本计数与 `DEFAULT_RATINGS` 说明同步更新
 - [ ] 改提示词时，`MODE_META` 与 `index.html` 四处静态文案一起改
 - [ ] CDP 验收覆盖渐进式渲染、2D/3D 提示词同步、查看器、打分与移动端视口
+- [ ] `sites-data.js` 的 `published` 与卡片 / 查看器「发布 YYYY-MM-DD」徽标一致，无 `cutoff` / 「截止」残留
 - [ ] 已 commit + push
 
 ---

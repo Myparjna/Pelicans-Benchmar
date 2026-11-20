@@ -31,7 +31,7 @@ client_level: developer
 
 - **5 个新模型的 `channel` 元数据未确认**：`grok-4-7`、`deepseek-v4-1-flash`、`mimo-v2-6`、`mimo-v2-6-pro`、`minimax-m3-1` 的渠道值暂为 `未公开`（界面已隐藏渠道标签，数据仍留占位）。
 - **3D 模式条目无默认评分基线**：`DEFAULT_RATINGS` 只覆盖 2D 的 52 条，12 条 3D 条目首次打开时为未打分态，需人工打分。
-- **模型规格字段有部分「未公开」**：闭源模型的 `params`（参数规模）与 `cutoff`（知识截止）检索不到时填「未公开」，只有能查证的才填实数（如 Hy4 preview 770B/A49B、Step 5 Preview 600B/A27B、DeepSeek V4.1 Flash 552B/A8B）。
+- **模型规格字段有部分「未公开」**：闭源模型的 `params`（参数规模）检索不到时填「未公开」，只有能查证的才填实数（如 Hy4 preview 770B/A49B、Step 5 Preview 600B/A27B、DeepSeek V4.1 Flash 552B/A8B）。`published`（发布时间）有 3 条 OpenRouter 未收录（`kimi-k2-8`、`seed-2-1-pro-0915`、`doubao-expert`），数据里填「未公开」，卡片与查看器直接不渲染该徽标。
 - **评分只在本机生效**：无后端，换浏览器/设备看不到评分；展厅的排序与导出入口已下线，无跨设备同步手段。
 
 ## 技术债
@@ -41,7 +41,7 @@ client_level: developer
 - **`02-TempFiles/chrome-profile-*`**：Chrome 调试 user data dir 留在项目内，体积大且被扫描器误判为项目内容（误报 Make/Ninja/Arduino/局域网绑定等线索）。
 - **~~根目录堆积大量中文名原始 HTML~~**（2026-10-31 已整理）：原件统一收进 `models/`（按条目标识命名）、3D 原件收进 `models/3d/`，`Trash/`、`3D鹈鹕测试/` 等旁支目录已合并为编号目录。`02-TempFiles/`、`99-Trash/` 已进 `.gitignore`，不参与推送。
 - **无自动化测试**：全部依赖人工 + 一次性 CDP 脚本，脚本命名带日期且散在 `03-TempScr/`，没有统一入口（见 regression-test.md）。
-- **首页计数与日期文案手工维护**：`index.html` 里的「52 个模型/版本生成效果对比」和「更新至 2026-11-19」是手改的，增删条目时必须同步改计数 + 日期 + 排序，否则与数据不一致（已因此被返工过一次）。
+- **首页计数与日期文案手工维护**：`index.html` 里的「52 个模型/版本生成效果对比」和「更新至 2026-11-20」是手改的，增删条目时必须同步改计数 + 日期 + 排序，否则与数据不一致（已因此被返工过一次）。
 - **缩略图脚本用绝对路径且改一次动一次**：`03-TempScr/10月5日-1815-生成展厅缩略图.py` 的 `SLUGS` 是硬编码列表，每次新增都要往里塞 slug。
 - **两套数据集各自独立、无去重**：3D 条目是独立数组 `window.SITES_3D`，与 2D 的同名模型条目不共享评分与元数据；若之后要「同一模型 2D/3D 对照」，需要额外建关联字段。
 - **原始抓帧备份质量参差**：`02-TempFiles/backup-webp-1118-1720/` 中曾存在两类坏帧 —— 天气切换瞬间的全白帧（`gpt-6-1-sol` 原始 7 帧的 #3）与错误视口导致只拍到页面顶部的裁剪帧（`gpt-5-6-luna-codex` 原始 40 帧均为 640×360 顶部文字）。2026-11-19 已用 `03-TempScr/1119-1645-重抓两页动图帧.py` 与 `03-TempScr/1119-1650-重建两张异常动图.py` 重抓并覆盖备份与正式动图。后续全量重跑 `1119-1410-平滑重编码动图.py` 前，须先逐帧检查源帧并确认备份目录里这两个文件仍是 1280×900 / 8 帧的新版本。该备份目录已被 `.gitignore` 排除，不在版本控制内，修复的复现路径依赖上述两个脚本。
@@ -76,5 +76,8 @@ client_level: developer
 | 2026-11-13 晚间 | 替换 2D 提示词为带 agent 约束的新版本（顶部与查看器四处静态文案 + `MODE_META` 同步）；下线「按评分排序」「导出评分」入口与相关死代码/样式；GitHub 图标移至 Header 右上角；实现渐进式分批渲染、图片 eager/lazy + fetchpriority + decoding、卡片 `content-visibility`、事件委托、搜索防抖、chip 状态更新、CDN `preconnect`。CDP 验收见 `03-TempScr/1113-2210-性能优化与交互验收.js` |
 | `f71b9eb` | 修复 `gpt-6-1-sol`（原始帧含天气切换全白帧，补帧后长时间淡白）与 `gpt-5-6-luna-codex`（原始帧为 640×360 页面顶部裁剪，未拍到插画）两张动画缩略图：从 `sites/` 重抓 8 帧完整截图，覆盖 `02-TempFiles/backup-webp-1118-1720/` 备份并按既有规格重建 640×400 / 130ms 动图；静态 PNG 未改动。新增 `03-TempScr/1119-1645-重抓两页动图帧.py`、`03-TempScr/1119-1650-重建两张异常动图.py`、`03-TempScr/1119-1700-两张动图修复验收.js`。63 张动图合计由 7.39 MB 降至 7.32 MB；数据集计数不变（51 条 2D + 12 条 3D）。部署 `c9fcc8b4` 已在本地、部署专属域与生产域三处 CDP 校验通过 |
 | 2026-11-19 17:30 | 收录「Gemini 4 Neon」（slug `gemini-4-neon`，`DEFAULT_RATINGS` 10 分）：原件 `C:\Users\mypra\Desktop\【工作归档】\2025-04-14-江北智慧公厕\1119-1645-鹈鹕骑自行车动画.html` 原样复制为 `models/gemini-4-neon.html` 与 `sites/gemini-4-neon.html`（MD5 一致，未改内容）；8 帧抓图 + `1119-1410-平滑重编码动图.py` 生成 640×400 / 130ms / 24 帧动图，原始帧备份进 `02-TempFiles/backup-webp-1118-1720/`。按用户要求把 Gemini 整组（含新条目）提到 `window.SITES` 数组最前，排在 GPT（OpenAI ChatGPT）之前，未改 `CATEGORY_BANDS` 与渲染函数。2D 51→52、slug 63→64、动图 7.32→7.46 MB，首页计数与「更新至 2026-11-19」同步。新增 `03-TempScr/1119-1715-Gemini4Neon收录与Gemini分组前置.py`、`1119-1720-Gemini4Neon收录验收.js`、`1119-1725-同步收录与分组前置文档.py`。部署 `63604b43` 已在本地、部署专属域与生产域三处校验通过 |
+
+- **被展示页面自身的 JS 报错不算展厅故障**：`sites/kimi-k3-1-pro.html` 第 838 行读取 `undefined.key` 抛 TypeError，打开 `kimi-k2-8` 卡片时查看器预加载相邻帧会触发；按「禁止修改原件」规则不修。CDP 验收脚本需按 `exceptionDetails.url` 是否落在 `sites/*.html` 区分展厅错误与源页面错误。
+| 2026-11-20 09:30 | 按用户要求去掉「知识截止」，卡片与查看器徽标改为发布时间 `published`：数据源 OpenRouter `/api/v1/models` 的 `created`（UTC，478 个模型），55 条精确 / 6 条同系列 / 3 条未公开（不渲染徽标）；`cutoff` 字段、`.cutoff-badge` 样式与「截止」文案全部移除；`params` 破折号统一「未公开」（15 条）；首页「更新至 2026-11-20」。新增 `03-TempScr/1120-0900-替换为OpenRouter发布时间.py`、`1120-0910-发布时间徽标验收.js`、`1120-0915-控制台异常诊断.js`。部署 `26fca3ff` 已在本地、专属域与生产域三处校验通过 |
 
 > 更早历史见 [legacy/PROJECT_HANDOFF.md](./legacy/PROJECT_HANDOFF.md)（24 卡时代记录，计数已过时）。

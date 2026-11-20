@@ -1,7 +1,7 @@
 ---
 document: regression-test.md
 generated: 2026-10-06 00:46
-updated: 2026-11-19
+updated: 2026-11-20
 client_level: developer
 ---
 
@@ -35,6 +35,7 @@ client_level: developer
 | 两张异常动图修复校验（2026-11-19） | 中高 | CDP（端口 9308，禁用磁盘缓存）+ 逐帧像素统计 + 线上 curl | 本地 8137、部署专属域 `c9fcc8b4`、生产域三处均通过：51 张卡片、`gpt-6-1-sol` 与 `gpt-5-6-luna-codex` 的 `thumb-static` 1280×900 与 `thumb-anim` 640×400 全部 `complete=true`、2D→3D→2D 为 51/12/51、控制台 0 报错、0 失败请求；两张新动图逐帧无全白帧（mean≈204/209、std≈31/36）且鹈鹕插画完整；线上两张 webp 为 `image/webp`（43882B / 52122B），生产域 MD5 与本地一致 | `03-TempScr/1119-1700-两张动图修复验收.js`（已执行并通过，CDP 端口 9308，`userDataDir=02-TempFiles/chrome-profile-鹈鹕展厅校验-9308`）、`02-TempFiles/1119-1700-修复后卡片截图.png`、`02-TempFiles/1119-动图诊断/` 逐帧拼图 |
 | 性能优化与交互回归（2026-11-13） | 高 | CDP（端口 9307，禁用磁盘缓存）+ 真实鼠标点击 + 移动端视口模拟 | 50 张卡片 / 14 个空网格槽位 / 11 个 section；eager 6 张 + lazy 44 张、`fetchpriority=high` 6 张、`decoding=async` 50 张、动画 webp 全部未预载；`content-visibility=auto`、`contain-intrinsic-size=auto 340px` 生效、首屏长任务 0 个；排序与导出按钮及 footer 文案均已移除；顶部与查看器提示词均为新版且切 3D 同步；GitHub 图标右上角且不与控件重叠；分类筛选 Gemini=6、搜索防抖后 hydrogen=1；查看器打开/翻页/Esc 正常；打分 7 分同步写入 localStorage；390×844 无横向溢出、图标不压标题；控制台 0 报错 | `03-TempScr/1113-2210-性能优化与交互验收.js`（已执行并通过；`net::ERR_ABORTED` 为 `canceled: true`，属关闭查看器时取消 iframe 请求） |
 | Gemini 4 Neon 收录与 Gemini 分组前置校验（2026-11-19） | 高 | CDP（端口 9309，禁用磁盘缓存）+ Node 数据完整性 + 首屏截图 | `SITES`=52 / `SITES_3D`=12 / 缺失 0、`node --check` 通过；52 张 2D 卡片、第一分类 Gemini、第二分类 GPT、首张卡片 `gemini-4-neon`（10 分 / 5 满星）、title 与 subtitle 均为 52、「更新至 2026-11-19」、chips 顺序 全部→Gemini→GPT→A/Claude→DeepSeek；静态 1280×900 与动画 640×400 均 `complete=true`；查看器当前帧 `sites/gemini-4-neon.html`；2D→3D→2D 为 52/12/52；横向溢出 0、console 错误 0、失败请求 0 | `03-TempScr/1119-1720-Gemini4Neon收录验收.js`（已执行并通过，CDP 端口 9309）、`02-TempFiles/1119-1720-Gemini4Neon首屏.png` |
+| 发布时间徽标替换校验（2026-11-20） | 高 | CDP（端口 9310，禁用磁盘缓存）+ Node 数据完整性 + 线上 curl | 64 条 `published`（55 精确 / 6 同系列 / 3 未公开）、`cutoff` 残留 0、破折号残留 0；2D 52 卡 / 49 个「发布 YYYY-MM-DD」徽标、3 条未公开卡片无徽标；首卡 `未公开` + `发布 2026-11-18`、legacy `.cutoff-badge` 0、画廊无「截止」字样；查看器有值显示「发布 2026-11-18」/ 无值 `display:none`；3D 12 卡 / 12 徽标、2D→3D→2D 为 52/12/52；「更新至 2026-11-20」；展厅 console 错误 0、失败请求 0、横向溢出 0；源页面 `kimi-k3-1-pro.html:838` 的 TypeError 单独归类，不修改原件 | `03-TempScr/1120-0910-发布时间徽标验收.js`（已执行并通过，CDP 端口 9310）、`03-TempScr/1120-0915-控制台异常诊断.js`、`02-TempFiles/1120-0910-发布时间首屏.png` |
 
 ## 自动化测试
 
@@ -44,7 +45,7 @@ client_level: developer
 # 1) 静态语法检查（已执行并通过，最近一次 2026-11-19）
 "C:/Users/mypra/.workbuddy/binaries/node/versions/22.22.2-6/node.exe" --check assets/app.js
 
-# 2) 数据完整性：两套数据集条目数与资源文件存在性（已执行并通过，52 + 12 条 / 缺失 0；最近一次 2026-11-19）
+# 2) 数据完整性：两套数据集条目数与资源文件存在性（已执行并通过，52 + 12 条 / 缺失 0；最近一次 2026-11-20）
 "C:/Users/mypra/.workbuddy/binaries/node/versions/22.22.2-6/node.exe" -e "
 global.window={}; const fs=require('fs');
 eval(fs.readFileSync('sites-data.js','utf8'));
@@ -58,9 +59,9 @@ for (const key of ['SITES','SITES_3D']) {
 # 3) XML/结构校验（未执行）：当前没有 HTML 校验命令，靠浏览器渲染无报错间接保证
 ```
 
-- 执行日期：2026-10-05 至 2026-11-19（多次迭代）。
+- 执行日期：2026-10-05 至 2026-11-20（多次迭代）。
 - 结果：上述 1、2 通过；第 3 项未执行。
-- CDP 校验脚本（`03-TempScr/10月5日-2110/2120/2125/2335-*`、`03-TempScr/1031-1835-模式切换校验.js`、`03-TempScr/1104-1409-hy4正式版收录校验.js`、`03-TempScr/1113-2124-gemini4hydrogen收录校验.js`、`03-TempScr/1113-2128-查看器真实点击补测.js`、`03-TempScr/1113-2210-性能优化与交互验收.js`、`03-TempScr/1119-1700-两张动图修复验收.js`、`03-TempScr/1119-1720-Gemini4Neon收录验收.js`）在 Chrome 9303/9306/9307/9308/9309 端口实例上执行并通过，脚本本身仍在目录里可重跑（需先起本地服务并手动启动带 `--remote-debugging-port=<port>` 的 Chrome）。
+- CDP 校验脚本（`03-TempScr/10月5日-2110/2120/2125/2335-*`、`03-TempScr/1031-1835-模式切换校验.js`、`03-TempScr/1104-1409-hy4正式版收录校验.js`、`03-TempScr/1113-2124-gemini4hydrogen收录校验.js`、`03-TempScr/1113-2128-查看器真实点击补测.js`、`03-TempScr/1113-2210-性能优化与交互验收.js`、`03-TempScr/1119-1700-两张动图修复验收.js`、`03-TempScr/1119-1720-Gemini4Neon收录验收.js`、`03-TempScr/1120-0910-发布时间徽标验收.js`）在 Chrome 9303/9306/9307/9308/9309/9310 端口实例上执行并通过，脚本本身仍在目录里可重跑（需先起本地服务并手动启动带 `--remote-debugging-port=<port>` 的 Chrome）。
 
 ## 人工与真实软件验证
 
@@ -78,7 +79,7 @@ for (const key of ['SITES','SITES_3D']) {
 ## 测试数据与环境
 
 - 浏览器：系统 Chrome（`C:\Program Files\Google\Chrome\Application\chrome.exe`），无头模式 `--headless=new`。
-- 调试端口：9033/9303/9304/9305/9306/9307/9308/9309（本项目惯用；9309 为 2026-11-19 Gemini 4 Neon 收录验收所用端口；9308 为 2026-11-19 两张动图修复验收所用端口，配 `02-TempFiles/chrome-profile-鹈鹕展厅校验-9308`；9307 为 2026-11-04 hy4 收录校验及 2026-11-13 Gemini 4 Hydrogen 收录校验所用端口，复用 `02-TempFiles/chrome-profile-鹈鹕展厅校验-9307`；9300/9302 常被其他项目占用，用前先探测，每个实例配独立 `userDataDir`）。
+- 调试端口：9033/9303/9304/9305/9306/9307/9308/9309/9310（本项目惯用；9310 为 2026-11-20 发布时间徽标验收所用端口（配 `02-TempFiles/chrome-profile-鹈鹕展厅校验-9310`）；9309 为 2026-11-19 Gemini 4 Neon 收录验收所用端口；9308 为 2026-11-19 两张动图修复验收所用端口，配 `02-TempFiles/chrome-profile-鹈鹕展厅校验-9308`；9307 为 2026-11-04 hy4 收录校验及 2026-11-13 Gemini 4 Hydrogen 收录校验所用端口，复用 `02-TempFiles/chrome-profile-鹈鹕展厅校验-9307`；9300/9302 常被其他项目占用，用前先探测，每个实例配独立 `userDataDir`）。
 - 本地服务：`python -m http.server 8137 --bind 127.0.0.1`（跑脚本前先 curl 探活，临时服务会随终端退出）。
 - 运行时：托管 Node 22.22.2-6、托管 Python 3.13（venv 含 Pillow）。
 - 测试数据：`sites-data.js`（`window.SITES` 52 条 + `window.SITES_3D` 12 条，合计 64 个 slug）真实数据；评分基线 `C:/Users/mypra/Desktop/peilika-ratings-2026-10-05.json`（不含密钥）。
@@ -97,6 +98,7 @@ for (const key of ['SITES','SITES_3D']) {
 - [ ] 渐进式渲染：卡片分批插入完成、`loading`/`fetchpriority`/`content-visibility` 生效、控制台无报错
 - [ ] 顶部与查看器提示词一致，切换 2D/3D 后同步
 - [ ] `index.html` 的计数文案与「更新至」日期已同步改
+- [ ] 卡片 / 查看器显示「发布 YYYY-MM-DD」，无 `cutoff` 徽标与「截止」字样；未查到发布时间的 3 条不渲染徽标
 - [ ] 部署：`bash 04-OpsDev/deploy-pages.sh` 成功
 - [ ] 线上校验：首页计数、`sites-data.js` 条数、`thumbs/*.webp` 的 `content-type`（**不要只看状态码**）
 - [ ] 回滚预案：记住上一个正常部署 ID（控制台 Rollback）

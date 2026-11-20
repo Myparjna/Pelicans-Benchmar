@@ -25,7 +25,7 @@ client_level: developer
 | 展厅分类名（`sites-data.js` 的 `category`） | `GPT`、`A/Claude`、`DeepSeek`、`阿里 · 通义千问`、`智谱 · GLM`、`腾讯 · 混元`、`月之暗面 · Kimi`、`Grok`、`字节 · 豆包`、`阶跃星辰 · Step`、`MiniMax`、`小米 · MiMo`、`Gemini`、`Space Bunny` | 卡片分组与筛选 chip | 直接在 `sites-data.js` 改；分组并列在 `assets/app.js` 的 `CATEGORY_BANDS` |
 | 站点标识（`slug` / `model` / `file`） | `gpt-6`、`claude-opus-5-5-zcode`、`deepseek-v4-1-flash`、`mimo-v2-6-pro`、`minimax-m3-1`、`kimi-k3-wb`、`hy4-preview`、`hy4`、`gemini-4-hydrogen`、`gemini-4-neon`、`seed-2-1-pro-0915` 等 64 个 | 卡片标题、缩略图与 iframe 路径命名 | 换条目即换 slug（须为 ASCII，`src` 指向 `sites/<slug>.html`） |
 
-元数据（参数规模 `params`、知识截止 `cutoff`、发布时间 `released`）来自联网检索（豆包搜索 + DataLearner 页面抓取），闭源模型查不到时填「未公开」，不臆造数字。
+元数据分两路：参数规模 `params` 沿用历史联网检索（豆包搜索 + DataLearner 页面抓取）；发布时间 `published` 统一取 OpenRouter `https://openrouter.ai/api/v1/models` 的 `created`（UTC 日期，2026-11-20 抓取 478 个模型，本地缓存 `02-TempFiles/1120-0850-openrouter-models.json`）。OpenRouter 未收录的型号填「未公开」且界面不渲染该徽标，不臆造日期。`released` 是历史收录时间戳，界面不渲染。
 
 ## 计费与限额
 

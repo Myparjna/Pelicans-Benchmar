@@ -76,8 +76,8 @@ flowchart LR
 本交接文档生成过程中实际使用：
 
 - **skill `project-handoff`**：扫描项目、生成/更新 `ProjectDoc/` 文档集并验收。
-- **skill `byted-web-search`（豆包搜索）**：检索各模型参数规模/知识截止/发布时间（中文与国内资料）。
-- **skill `firecrawl`**：抓取 DataLearner 模型页正文，取搜索摘要里没有的精确字段（知识截止等）。
+- **skill `byted-web-search`（豆包搜索）**：历史用于检索各模型参数规模 `params`（中文与国内资料）。
+- **skill `firecrawl`**：历史用于抓取 DataLearner 模型页正文。2026-11-20 起发布时间 `published` 不再走检索，统一取 OpenRouter `/api/v1/models` 的 `created` 字段（UTC 日期）；「知识截止」字段已整体下线。
 - **Chrome DevTools Protocol（自写脚本，位于 `03-TempScr/`）**：模拟点击/打分/翻页做真实浏览器验证，端口 9303 为本项目惯用（9300/9302 常被其他项目占用）。
 
 未使用任何 MCP server 或子 agent 完成本项目的代码改动。

@@ -107,3 +107,11 @@ bash 04-OpsDev/deploy-pages.sh
 - 线上核验：专属域首页 `text/html`、`sites-data.js` `application/javascript`（`"slug"` 64 次、首个为 `gemini-4-neon`）、新页面 `-L` 为 200 `text/html`（不带 `-L` 返回 308 属 clean URL 规范化）、新 PNG `image/png`（188815 B）、新 WebP `image/webp`（150998 B，MD5 与本地一致）、`app.js` 含 `'gemini-4-neon': 10`。生产域日期 2026-11-19、计数 52、slug 64、两张新图 content-type 正确。
 - 真实浏览器（CDP 9309，禁用缓存，本地 8137 与专属域各跑一遍）：52 张 2D 卡片、第一分类 Gemini / 第二分类 GPT、首张卡片 `gemini-4-neon`（10 分 / 5 满星）、chips 顺序 全部→Gemini→GPT→A/Claude→DeepSeek、静态 1280×900 与动图 640×400 均加载完成、查看器当前帧 `sites/gemini-4-neon.html`、2D→3D→2D 为 52/12/52、横向溢出 0、console 错误 0、失败请求 0。
 - 报告见 `01-ProjectDoc/1119-1730-Gemini4Neon收录与分组前置报告.md`，验收脚本 `03-TempScr/1119-1720-Gemini4Neon收录验收.js`，部署日志 `02-TempFiles/1119-1730-Gemini4Neon部署日志.txt`。
+
+## 2026-11-20 09:30 知识截止→发布时间部署记录
+
+- 部署专属域 `https://26fca3ff.peilika.pages.dev`，上传 **4 个文件**（`index.html`、`sites-data.js`、`assets/app.js`、`assets/style.css`）；生产域 `https://peilika.pages.dev` 同步生效（刚部署时无 query 命中边缘旧缓存，用 `?v=<ts>` 回源确认是新版，稍后无 query 也刷新为新版）。
+- 变更：`sites-data.js` 64 条的 `cutoff` 整体换成 `published`（OpenRouter `created`，UTC 日期）；卡片 / 查看器徽标改为「发布 YYYY-MM-DD」，`.cutoff-badge` → `.published-badge`；`params` 破折号统一「未公开」；首页「更新至 2026-11-20」。
+- 线上核验：专属域首页 `text/html`、`sites-data.js` `application/javascript`（`"published"` 64 处）、`app.js` `application/javascript`（含 `viewerPublished` 与 `发布 ${escapeHtml(s.published)}`）、`style.css` `text/css`；生产域日期 2026-11-20、`published` 64 处。
+- 真实浏览器（CDP 9310）本地 8137 与专属域各跑一遍：52 卡 / 49 徽标、3 条未公开不渲染、查看器有值/无值两种状态正确、3D 12 徽标、2D→3D→2D 52/12/52、展厅 console 错误 0、失败请求 0、横向溢出 0。
+- 报告见 `01-ProjectDoc/1120-0900-发布时间字段替换报告.md`，部署日志 `02-TempFiles/1120-0930-发布时间部署日志.txt`。

@@ -1,0 +1,514 @@
+[
+  {
+    "slug": "gemini-4-neon",
+    "model": "Gemini 4 Neon",
+    "openrouter_id": "google/gemini-4-neon",
+    "kind": "EXACT",
+    "published": "2026-11-18",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "gemini-4-argon",
+    "model": "Gemini 4 Argon",
+    "openrouter_id": "google/gemini-4-argon",
+    "kind": "EXACT",
+    "published": "2026-10-13",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "gemini-4-hydrogen",
+    "model": "Gemini 4 Hydrogen",
+    "openrouter_id": "google/gemini-4-hydrogen",
+    "kind": "EXACT",
+    "published": "2026-11-12",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "gemini-3-8",
+    "model": "Gemini 3.8 Flash",
+    "openrouter_id": "google/gemini-3.8-flash",
+    "kind": "EXACT",
+    "published": "2026-09-02",
+    "old_cutoff": "2026-03"
+  },
+  {
+    "slug": "gemini-3-7",
+    "model": "Gemini 3.7 Flash",
+    "openrouter_id": "google/gemini-3.7-flash",
+    "kind": "EXACT",
+    "published": "2026-08-13",
+    "old_cutoff": "2026-03"
+  },
+  {
+    "slug": "gemini-3-6-flash",
+    "model": "Gemini 3.6 Flash",
+    "openrouter_id": "google/gemini-3.6-flash",
+    "kind": "EXACT",
+    "published": "2026-07-21",
+    "old_cutoff": "2026-03"
+  },
+  {
+    "slug": "gemini-3-1-pro",
+    "model": "Gemini 3.1 Pro",
+    "openrouter_id": "google/gemini-3.1-pro-preview",
+    "kind": "EXACT",
+    "published": "2026-02-19",
+    "old_cutoff": "2025-01"
+  },
+  {
+    "slug": "gpt-6-2-astra",
+    "model": "GPT-6.2 Astra",
+    "openrouter_id": "openai/gpt-6.2-astra",
+    "kind": "EXACT",
+    "published": "2026-11-17",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "gpt-6-1-sol",
+    "model": "GPT-6.1 Sol",
+    "openrouter_id": "openai/gpt-6.1-sol",
+    "kind": "EXACT",
+    "published": "2026-09-29",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "gpt-6-1-terra",
+    "model": "GPT 6.1 Terra",
+    "openrouter_id": "openai/gpt-6.1-terra",
+    "kind": "EXACT",
+    "published": "2026-10-26",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "gpt-6",
+    "model": "GPT-6 Astra",
+    "openrouter_id": "openai/gpt-6-astra",
+    "kind": "EXACT",
+    "published": "2026-09-04",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "gpt-6-sol",
+    "model": "GPT-6 Sol",
+    "openrouter_id": "openai/gpt-6-sol",
+    "kind": "EXACT",
+    "published": "2026-09-22",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "gpt-6-luna",
+    "model": "GPT-6 Luna",
+    "openrouter_id": "openai/gpt-6-luna",
+    "kind": "EXACT",
+    "published": "2026-09-22",
+    "old_cutoff": "2026-05"
+  },
+  {
+    "slug": "gpt-5-6-codex",
+    "model": "GPT-5.6 Codex",
+    "openrouter_id": "openai/gpt-5.6-sol",
+    "kind": "SERIES",
+    "published": "2026-07-09",
+    "old_cutoff": "2026-02"
+  },
+  {
+    "slug": "gpt-5-6-luna-codex",
+    "model": "GPT-5.6 Luna Codex",
+    "openrouter_id": "openai/gpt-5.6-luna",
+    "kind": "SERIES",
+    "published": "2026-07-09",
+    "old_cutoff": "2026-02"
+  },
+  {
+    "slug": "claude-sonnet-5-5",
+    "model": "Claude Sonnet 5.5",
+    "openrouter_id": "anthropic/claude-sonnet-5.5",
+    "kind": "EXACT",
+    "published": "2026-09-28",
+    "old_cutoff": "2026-06"
+  },
+  {
+    "slug": "claude-opus-5-5-zcode",
+    "model": "Claude Opus 5.5",
+    "openrouter_id": "anthropic/claude-opus-5.5",
+    "kind": "EXACT",
+    "published": "2026-09-22",
+    "old_cutoff": "2026-06"
+  },
+  {
+    "slug": "opus-5-relay",
+    "model": "Claude Opus 5",
+    "openrouter_id": "anthropic/claude-opus-5",
+    "kind": "EXACT",
+    "published": "2026-07-24",
+    "old_cutoff": "2026-05"
+  },
+  {
+    "slug": "deepseek-v4-1-flash",
+    "model": "DeepSeek V4.1 Flash",
+    "openrouter_id": "deepseek/deepseek-v4.1-flash",
+    "kind": "EXACT",
+    "published": "2026-09-10",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "deepseek-v4-pro-api-0813",
+    "model": "DeepSeek V4 Pro (0813)",
+    "openrouter_id": "deepseek/deepseek-v4-pro-0813",
+    "kind": "EXACT",
+    "published": "2026-08-12",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "deepseek-v4-flash-api-0731",
+    "model": "DeepSeek V4 Flash (0731)",
+    "openrouter_id": "deepseek/deepseek-v4-flash-0731",
+    "kind": "EXACT",
+    "published": "2026-07-31",
+    "old_cutoff": "2025-07"
+  },
+  {
+    "slug": "deepseek-v4-flash-0731-dsh-minimal",
+    "model": "DeepSeek V4 Flash 极简 (0731)",
+    "openrouter_id": "deepseek/deepseek-v4-flash-0731",
+    "kind": "EXACT",
+    "published": "2026-07-31",
+    "old_cutoff": "2025-07"
+  },
+  {
+    "slug": "deepseek-v4-pro-0813-dsh-minimal",
+    "model": "DeepSeek V4 Pro 极简 (0813)",
+    "openrouter_id": "deepseek/deepseek-v4-pro-0813",
+    "kind": "EXACT",
+    "published": "2026-08-12",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "deepseek-v4-pro-0424-wb",
+    "model": "DeepSeek V4 Pro (0424)",
+    "openrouter_id": "deepseek/deepseek-v4-pro",
+    "kind": "EXACT",
+    "published": "2026-04-24",
+    "old_cutoff": "2025-05"
+  },
+  {
+    "slug": "deepseek-v4-flash-0424-wb",
+    "model": "DeepSeek V4 Flash (0424)",
+    "openrouter_id": "deepseek/deepseek-v4-flash",
+    "kind": "EXACT",
+    "published": "2026-04-24",
+    "old_cutoff": "2025-03"
+  },
+  {
+    "slug": "qwen-3-8-flash-api",
+    "model": "通义千问 Qwen 3.8 Flash",
+    "openrouter_id": "qwen/qwen3.8-flash",
+    "kind": "EXACT",
+    "published": "2026-08-26",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "qwen-3-8-27b",
+    "model": "通义千问 Qwen 3.8 27B",
+    "openrouter_id": "qwen/qwen3.8-27b",
+    "kind": "EXACT",
+    "published": "2026-08-14",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "qwen-3-8-max",
+    "model": "通义千问 Qwen 3.8 Max",
+    "openrouter_id": "qwen/qwen3.8-max-0902",
+    "kind": "EXACT",
+    "published": "2026-09-03",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "qwen-3-7-plus",
+    "model": "通义千问 Qwen 3.7 Plus",
+    "openrouter_id": "qwen/qwen3.7-plus",
+    "kind": "EXACT",
+    "published": "2026-06-03",
+    "old_cutoff": "2026-02"
+  },
+  {
+    "slug": "qianwen-3-6-flash",
+    "model": "通义千问 Qwen 3.6 Flash",
+    "openrouter_id": "qwen/qwen3.6-flash",
+    "kind": "EXACT",
+    "published": "2026-04-27",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "qwen-3-6-27b",
+    "model": "通义千问 Qwen 3.6 27B",
+    "openrouter_id": "qwen/qwen3.6-27b",
+    "kind": "EXACT",
+    "published": "2026-04-27",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "glm-5-3-flash-zhipu",
+    "model": "智谱 GLM 5.3 Flash",
+    "openrouter_id": "z-ai/glm-5.3-flash",
+    "kind": "EXACT",
+    "published": "2026-08-26",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "glm-5-3-wb",
+    "model": "智谱 GLM 5.3",
+    "openrouter_id": "z-ai/glm-5.3",
+    "kind": "EXACT",
+    "published": "2026-08-18",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "glm-5-2-wb",
+    "model": "智谱 GLM 5.2",
+    "openrouter_id": "z-ai/glm-5.2",
+    "kind": "EXACT",
+    "published": "2026-06-16",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "hy4",
+    "model": "混元 HY4",
+    "openrouter_id": "tencent/hy4",
+    "kind": "EXACT",
+    "published": "2026-11-04",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "hy4-preview",
+    "model": "混元 HY4 Preview",
+    "openrouter_id": "tencent/hy4-preview",
+    "kind": "EXACT",
+    "published": "2026-08-28",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "hunyuan-hy3-wb",
+    "model": "混元 HY3",
+    "openrouter_id": "tencent/hy3",
+    "kind": "EXACT",
+    "published": "2026-07-06",
+    "old_cutoff": "2025-03"
+  },
+  {
+    "slug": "kimi-k3-1-pro",
+    "model": "Kimi K3.1 Pro",
+    "openrouter_id": "moonshotai/kimi-k3.1-pro",
+    "kind": "EXACT",
+    "published": "2026-10-23",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "kimi-k2-8",
+    "model": "Kimi K2.8",
+    "openrouter_id": null,
+    "kind": "NONE",
+    "published": "未公开",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "kimi-k3-wb",
+    "model": "Kimi K3",
+    "openrouter_id": "moonshotai/kimi-k3",
+    "kind": "EXACT",
+    "published": "2026-07-16",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "grok-4-7",
+    "model": "Grok 4.7",
+    "openrouter_id": "x-ai/grok-4.7",
+    "kind": "EXACT",
+    "published": "2026-09-21",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "grok-4-6",
+    "model": "Grok 4.6",
+    "openrouter_id": "x-ai/grok-4.6",
+    "kind": "EXACT",
+    "published": "2026-08-12",
+    "old_cutoff": "2026-02"
+  },
+  {
+    "slug": "seed-2-1-pro-0915",
+    "model": "Seed 2.1 Pro (0915)",
+    "openrouter_id": null,
+    "kind": "NONE",
+    "published": "未公开",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "seed-2-1-pro-trae",
+    "model": "Seed 2.1 Pro",
+    "openrouter_id": "bytedance-seed/seed-2-1-turbo",
+    "kind": "SERIES",
+    "published": "2026-08-12",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "doubao-expert",
+    "model": "豆包 Doubao 0813 (专家模式)",
+    "openrouter_id": null,
+    "kind": "NONE",
+    "published": "未公开",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "step-5-preview",
+    "model": "Step-5 Preview",
+    "openrouter_id": "stepfun/step-5-preview",
+    "kind": "EXACT",
+    "published": "2026-10-08",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "minimax-m3-1",
+    "model": "MiniMax M3.1",
+    "openrouter_id": "minimax/minimax-m3.1-flash",
+    "kind": "EXACT",
+    "published": "2026-10-19",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "minimax-m3-wb",
+    "model": "MiniMax M3",
+    "openrouter_id": "minimax/minimax-m3",
+    "kind": "EXACT",
+    "published": "2026-05-31",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "mimo-v2-6",
+    "model": "小米 MiMo-V2.6",
+    "openrouter_id": "xiaomi/mimo-v2.6-pro",
+    "kind": "SERIES",
+    "published": "2026-09-21",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "mimo-v2-6-pro",
+    "model": "小米 MiMo-V2.6-Pro",
+    "openrouter_id": "xiaomi/mimo-v2.6-pro",
+    "kind": "EXACT",
+    "published": "2026-09-21",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "spacebunny",
+    "model": "MiniMax M3.1 Flash",
+    "openrouter_id": "minimax/minimax-m3.1-flash",
+    "kind": "EXACT",
+    "published": "2026-10-19",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "step5preview-1012",
+    "model": "Step-5 Preview · 10月12日",
+    "openrouter_id": "stepfun/step-5-preview",
+    "kind": "EXACT",
+    "published": "2026-10-08",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "3d-glm-5-3",
+    "model": "智谱 GLM 5.3",
+    "openrouter_id": "z-ai/glm-5.3",
+    "kind": "EXACT",
+    "published": "2026-08-18",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "3d-hy4",
+    "model": "混元 HY4 Preview",
+    "openrouter_id": "tencent/hy4-preview",
+    "kind": "EXACT",
+    "published": "2026-08-28",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "3d-kimi-k3",
+    "model": "Kimi K3",
+    "openrouter_id": "moonshotai/kimi-k3",
+    "kind": "EXACT",
+    "published": "2026-07-16",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "3d-deepseek-v4-flash",
+    "model": "DeepSeek V4 Flash",
+    "openrouter_id": "deepseek/deepseek-v4-flash",
+    "kind": "EXACT",
+    "published": "2026-04-24",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "3d-deepseek-v4-pro",
+    "model": "DeepSeek V4 Pro",
+    "openrouter_id": "deepseek/deepseek-v4-pro",
+    "kind": "EXACT",
+    "published": "2026-04-24",
+    "old_cutoff": "2025-05"
+  },
+  {
+    "slug": "3d-deepseek-v4-1-flash",
+    "model": "DeepSeek V4.1 Flash",
+    "openrouter_id": "deepseek/deepseek-v4.1-flash",
+    "kind": "EXACT",
+    "published": "2026-09-10",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "3d-gpt-6",
+    "model": "GPT-6 Astra",
+    "openrouter_id": "openai/gpt-6-astra",
+    "kind": "EXACT",
+    "published": "2026-09-04",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "3d-qwen-3-8-max",
+    "model": "通义千问 Qwen 3.8 Max",
+    "openrouter_id": "qwen/qwen3.8-max-0902",
+    "kind": "EXACT",
+    "published": "2026-09-03",
+    "old_cutoff": "2026-04"
+  },
+  {
+    "slug": "3d-deepseek-v4-flash-vision",
+    "model": "DeepSeek V4 Flash Vision",
+    "openrouter_id": "deepseek/deepseek-v4-flash-vision-exp",
+    "kind": "EXACT",
+    "published": "2026-08-21",
+    "old_cutoff": "—"
+  },
+  {
+    "slug": "3d-gpt-5-6-sol",
+    "model": "GPT-5.6 Codex",
+    "openrouter_id": "openai/gpt-5.6-sol",
+    "kind": "SERIES",
+    "published": "2026-07-09",
+    "old_cutoff": "2026-02"
+  },
+  {
+    "slug": "3d-gpt-5-6-luna",
+    "model": "GPT-5.6 Luna Codex",
+    "openrouter_id": "openai/gpt-5.6-luna",
+    "kind": "SERIES",
+    "published": "2026-07-09",
+    "old_cutoff": "2026-02"
+  },
+  {
+    "slug": "3d-glm-5-3-scene",
+    "model": "智谱 GLM 5.3",
+    "openrouter_id": "z-ai/glm-5.3",
+    "kind": "EXACT",
+    "published": "2026-08-18",
+    "old_cutoff": "—"
+  }
+]
