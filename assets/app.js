@@ -22,7 +22,7 @@
   const viewerIframe = document.getElementById('viewerIframe');
   const viewerTitle = document.getElementById('viewerTitle');
   const viewerParams = document.getElementById('viewerParams');
-  const viewerCutoff = document.getElementById('viewerCutoff');
+  const viewerPublished = document.getElementById('viewerPublished');
   const viewerCategory = document.getElementById('viewerCategory');
   const viewerCount = document.getElementById('viewerCount');
   const viewerRating = document.getElementById('viewerRating');
@@ -316,7 +316,7 @@
     const eager = cardSeq++ < EAGER_CARDS;
     const categoryBadge = showCategory ? `<span class="category-chip">${escapeHtml(s.category)}</span>` : '';
     const paramsBadge = s.params ? `<span class="params-badge" title="模型总参（激活参未列出）">${escapeHtml(s.params)}</span>` : '';
-    const cutoffBadge = s.cutoff ? `<span class="cutoff-badge" title="知识截止日期">截止 ${escapeHtml(s.cutoff)}</span>` : '';
+    const publishedBadge = s.published && s.published !== '未公开' ? `<span class="published-badge" title="模型发布时间">发布 ${escapeHtml(s.published)}</span>` : '';
     return `
       <article class="site-card" tabindex="0" role="button" aria-label="打开 ${escapeHtml(s.model)}" data-slug="${escapeHtml(s.slug)}">
         <div class="thumb-wrap">
@@ -327,7 +327,7 @@
           <div class="card-meta">
             ${categoryBadge}
             ${paramsBadge}
-            ${cutoffBadge}
+            ${publishedBadge}
           </div>
           <h3 class="card-title">${escapeHtml(s.model)}</h3>
           <p class="card-file">${escapeHtml(s.file)}</p>
@@ -513,9 +513,10 @@
       viewerParams.textContent = s.params || '';
       viewerParams.style.display = s.params ? '' : 'none';
     }
-    if (viewerCutoff) {
-      viewerCutoff.textContent = s.cutoff ? `截止 ${s.cutoff}` : '';
-      viewerCutoff.style.display = s.cutoff ? '' : 'none';
+    if (viewerPublished) {
+      const hasPublished = s.published && s.published !== '未公开';
+      viewerPublished.textContent = hasPublished ? `发布 ${s.published}` : '';
+      viewerPublished.style.display = hasPublished ? '' : 'none';
     }
     viewerCount.textContent = `${currentIndex + 1} / ${filteredSites.length}`;
     warmNeighbors(); // 当前页若已被预加载则直接显示，否则在此加载并同时预热相邻页

@@ -8,7 +8,7 @@ window.SITES = [
     "thumb": "thumbs/gemini-4-neon.png",
     "src": "sites/gemini-4-neon.html",
     "params": "未公开",
-    "cutoff": "—",
+    "published": "2026-11-18",
     "released": 1795079874
   },
   {
@@ -20,7 +20,7 @@ window.SITES = [
     "thumb": "thumbs/gemini-4-argon.png",
     "src": "sites/gemini-4-argon.html",
     "params": "未公开",
-    "cutoff": "—",
+    "published": "2026-10-13",
     "released": 1793428620
   },
   {
@@ -32,7 +32,7 @@ window.SITES = [
     "thumb": "thumbs/gemini-4-hydrogen.png",
     "src": "sites/gemini-4-hydrogen.html",
     "params": "未公开",
-    "cutoff": "—",
+    "published": "2026-11-12",
     "released": 1794576238
   },
   {
@@ -43,8 +43,8 @@ window.SITES = [
     "channel": "官网",
     "thumb": "thumbs/gemini-3-8.png",
     "src": "sites/gemini-3-8.html",
-    "params": "—",
-    "cutoff": "2026-03",
+    "params": "未公开",
+    "published": "2026-09-02",
     "released": 1788362056
   },
   {
@@ -55,8 +55,8 @@ window.SITES = [
     "channel": "Poe",
     "thumb": "thumbs/gemini-3-7.png",
     "src": "sites/gemini-3-7.html",
-    "params": "—",
-    "cutoff": "2026-03",
+    "params": "未公开",
+    "published": "2026-08-13",
     "released": 1786640581
   },
   {
@@ -67,8 +67,8 @@ window.SITES = [
     "channel": "官网",
     "thumb": "thumbs/gemini-3-6-flash.png",
     "src": "sites/gemini-3-6-flash.html",
-    "params": "—",
-    "cutoff": "2026-03",
+    "params": "未公开",
+    "published": "2026-07-21",
     "released": 1784646733
   },
   {
@@ -79,8 +79,8 @@ window.SITES = [
     "channel": "官网",
     "thumb": "thumbs/gemini-3-1-pro.png",
     "src": "sites/gemini-3-1-pro.html",
-    "params": "—",
-    "cutoff": "2025-01",
+    "params": "未公开",
+    "published": "2026-02-19",
     "released": 1771509627
   },
   {
@@ -92,7 +92,7 @@ window.SITES = [
     "thumb": "thumbs/gpt-6-2-astra.png",
     "src": "sites/gpt-6-2-astra.html",
     "params": "未公开",
-    "cutoff": "2026-04",
+    "published": "2026-11-17",
     "thinking": "中",
     "env": "Codex",
     "released": 1794972406
@@ -106,7 +106,7 @@ window.SITES = [
     "thumb": "thumbs/gpt-6-1-sol.png",
     "src": "sites/gpt-6-1-sol.html",
     "params": "未公开",
-    "cutoff": "2026-04",
+    "published": "2026-09-29",
     "released": 1791193889
   },
   {
@@ -118,7 +118,7 @@ window.SITES = [
     "thumb": "thumbs/gpt-6-1-terra.png",
     "src": "sites/gpt-6-1-terra.html",
     "params": "未公开",
-    "cutoff": "2026-04",
+    "published": "2026-10-26",
     "released": 1793431380
   },
   {
@@ -129,8 +129,8 @@ window.SITES = [
     "channel": "官网",
     "thumb": "thumbs/gpt-6.png",
     "src": "sites/gpt-6.html",
-    "params": "—",
-    "cutoff": "2026-04",
+    "params": "未公开",
+    "published": "2026-09-04",
     "released": 1788552838
   },
   {
@@ -142,7 +142,7 @@ window.SITES = [
     "thumb": "thumbs/gpt-6-sol.png",
     "src": "sites/gpt-6-sol.html",
     "params": "未公开",
-    "cutoff": "2026-04",
+    "published": "2026-09-22",
     "released": 1791193923
   },
   {
@@ -154,7 +154,7 @@ window.SITES = [
     "thumb": "thumbs/gpt-6-luna.png",
     "src": "sites/gpt-6-luna.html",
     "params": "未公开",
-    "cutoff": "2026-05",
+    "published": "2026-09-22",
     "released": 1791193894
   },
   {
@@ -166,7 +166,7 @@ window.SITES = [
     "thumb": "thumbs/gpt-5-6-codex.png",
     "src": "sites/gpt-5-6-codex.html",
     "params": "~3000B",
-    "cutoff": "2026-02",
+    "published": "2026-07-09",
     "released": 1783590850
   },
   {
@@ -177,8 +177,8 @@ window.SITES = [
     "channel": "未公开",
     "thumb": "thumbs/gpt-5-6-luna-codex.png",
     "src": "sites/gpt-5-6-luna-codex.html",
-    "params": "—",
-    "cutoff": "2026-02",
+    "params": "未公开",
+    "published": "2026-07-09",
     "released": 1783590864
   },
   {
@@ -190,7 +190,7 @@ window.SITES = [
     "thumb": "thumbs/claude-sonnet-5-5.png",
     "src": "sites/claude-sonnet-5-5.html",
     "params": "未公开",
-    "cutoff": "2026-06",
+    "published": "2026-09-28",
     "released": 1791191191
   },
   {
@@ -202,7 +202,7 @@ window.SITES = [
     "thumb": "thumbs/claude-opus-5-5-zcode.png",
     "src": "sites/claude-opus-5-5-zcode.html",
     "params": "未公开",
-    "cutoff": "2026-06",
+    "published": "2026-09-22",
     "released": 1791190272
   },
   {
@@ -214,7 +214,7 @@ window.SITES = [
     "thumb": "thumbs/opus-5-relay.png",
     "src": "sites/opus-5-relay.html",
     "params": "~2000B",
-    "cutoff": "2026-05",
+    "published": "2026-07-24",
     "released": 1784912544
   },
   {
@@ -226,7 +226,7 @@ window.SITES = [
     "thumb": "thumbs/deepseek-v4-1-flash.png",
     "src": "sites/deepseek-v4-1-flash.html",
     "params": "552B(A8B)",
-    "cutoff": "—",
+    "published": "2026-09-10",
     "released": 1791200513
   },
   {
@@ -238,7 +238,7 @@ window.SITES = [
     "thumb": "thumbs/deepseek-v4-pro-api-0813.png",
     "src": "sites/deepseek-v4-pro-api-0813.html",
     "params": "1599B",
-    "cutoff": "2026-04",
+    "published": "2026-08-12",
     "released": 1786549364
   },
   {
@@ -250,7 +250,7 @@ window.SITES = [
     "thumb": "thumbs/deepseek-v4-flash-api-0731.png",
     "src": "sites/deepseek-v4-flash-api-0731.html",
     "params": "304B",
-    "cutoff": "2025-07",
+    "published": "2026-07-31",
     "released": 1785478908
   },
   {
@@ -262,7 +262,7 @@ window.SITES = [
     "thumb": "thumbs/deepseek-v4-flash-0731-dsh-minimal.png",
     "src": "sites/deepseek-v4-flash-0731-dsh-minimal.html",
     "params": "304B",
-    "cutoff": "2025-07",
+    "published": "2026-07-31",
     "released": 1785478908
   },
   {
@@ -274,7 +274,7 @@ window.SITES = [
     "thumb": "thumbs/deepseek-v4-pro-0813-dsh-minimal.png",
     "src": "sites/deepseek-v4-pro-0813-dsh-minimal.html",
     "params": "1599B",
-    "cutoff": "2026-04",
+    "published": "2026-08-12",
     "released": 1777000679
   },
   {
@@ -286,7 +286,7 @@ window.SITES = [
     "thumb": "thumbs/deepseek-v4-pro-0424-wb.png",
     "src": "sites/deepseek-v4-pro-0424-wb.html",
     "params": "685B",
-    "cutoff": "2025-05",
+    "published": "2026-04-24",
     "released": 1764594642
   },
   {
@@ -298,7 +298,7 @@ window.SITES = [
     "thumb": "thumbs/deepseek-v4-flash-0424-wb.png",
     "src": "sites/deepseek-v4-flash-0424-wb.html",
     "params": "685B",
-    "cutoff": "2025-03",
+    "published": "2026-04-24",
     "released": 1755779628
   },
   {
@@ -310,7 +310,7 @@ window.SITES = [
     "thumb": "thumbs/qwen-3-8-flash-api.png",
     "src": "sites/qwen-3-8-flash-api.html",
     "params": "180B",
-    "cutoff": "2026-04",
+    "published": "2026-08-26",
     "released": 1787773060
   },
   {
@@ -322,7 +322,7 @@ window.SITES = [
     "thumb": "thumbs/qwen-3-8-27b.png",
     "src": "sites/qwen-3-8-27b.html",
     "params": "28B",
-    "cutoff": "2026-04",
+    "published": "2026-08-14",
     "released": 1786722910
   },
   {
@@ -334,7 +334,7 @@ window.SITES = [
     "thumb": "thumbs/qwen-3-8-max.png",
     "src": "sites/qwen-3-8-max.html",
     "params": "2450B",
-    "cutoff": "2026-04",
+    "published": "2026-09-03",
     "released": 1785731612
   },
   {
@@ -346,7 +346,7 @@ window.SITES = [
     "thumb": "thumbs/qwen-3-7-plus.png",
     "src": "sites/qwen-3-7-plus.html",
     "params": "397B",
-    "cutoff": "2026-02",
+    "published": "2026-06-03",
     "released": 1780491783
   },
   {
@@ -358,7 +358,7 @@ window.SITES = [
     "thumb": "thumbs/qianwen-3-6-flash.png",
     "src": "sites/qianwen-3-6-flash.html",
     "params": "36B",
-    "cutoff": "2026-04",
+    "published": "2026-04-27",
     "released": 1777261362
   },
   {
@@ -370,7 +370,7 @@ window.SITES = [
     "thumb": "thumbs/qwen-3-6-27b.png",
     "src": "sites/qwen-3-6-27b.html",
     "params": "28B",
-    "cutoff": "2026-04",
+    "published": "2026-04-27",
     "released": 1777255064
   },
   {
@@ -382,7 +382,7 @@ window.SITES = [
     "thumb": "thumbs/glm-5-3-flash-zhipu.png",
     "src": "sites/glm-5-3-flash-zhipu.html",
     "params": "320B",
-    "cutoff": "—",
+    "published": "2026-08-26",
     "released": 1793431680
   },
   {
@@ -394,7 +394,7 @@ window.SITES = [
     "thumb": "thumbs/glm-5-3-wb.png",
     "src": "sites/glm-5-3-wb.html",
     "params": "753B",
-    "cutoff": "—",
+    "published": "2026-08-18",
     "released": 1787086655
   },
   {
@@ -406,7 +406,7 @@ window.SITES = [
     "thumb": "thumbs/glm-5-2-wb.png",
     "src": "sites/glm-5-2-wb.html",
     "params": "753B",
-    "cutoff": "—",
+    "published": "2026-06-16",
     "released": 1781631930
   },
   {
@@ -417,8 +417,8 @@ window.SITES = [
     "channel": "WorkBuddy",
     "thumb": "thumbs/hy4.png",
     "src": "sites/hy4.html",
-    "params": "—",
-    "cutoff": "—",
+    "params": "未公开",
+    "published": "2026-11-04",
     "released": 1793772383
   },
   {
@@ -430,7 +430,7 @@ window.SITES = [
     "thumb": "thumbs/hy4-preview.png",
     "src": "sites/hy4-preview.html",
     "params": "770B(A49B)",
-    "cutoff": "—",
+    "published": "2026-08-28",
     "released": 1791192923
   },
   {
@@ -442,7 +442,7 @@ window.SITES = [
     "thumb": "thumbs/hunyuan-hy3-wb.png",
     "src": "sites/hunyuan-hy3-wb.html",
     "params": "80B",
-    "cutoff": "2025-03",
+    "published": "2026-07-06",
     "released": 1751987664
   },
   {
@@ -454,7 +454,7 @@ window.SITES = [
     "thumb": "thumbs/kimi-k3-1-pro.png",
     "src": "sites/kimi-k3-1-pro.html",
     "params": "未公开",
-    "cutoff": "—",
+    "published": "2026-10-23",
     "released": 1793428560
   },
   {
@@ -466,7 +466,7 @@ window.SITES = [
     "thumb": "thumbs/kimi-k2-8.png",
     "src": "sites/kimi-k2-8.html",
     "params": "未公开",
-    "cutoff": "—",
+    "published": "未公开",
     "released": 1791191905
   },
   {
@@ -478,7 +478,7 @@ window.SITES = [
     "thumb": "thumbs/kimi-k3-wb.png",
     "src": "sites/kimi-k3-wb.html",
     "params": "2780B",
-    "cutoff": "—",
+    "published": "2026-07-16",
     "released": 1784215858
   },
   {
@@ -489,8 +489,8 @@ window.SITES = [
     "channel": "—",
     "thumb": "thumbs/grok-4-7.png",
     "src": "sites/grok-4-7.html",
-    "params": "—",
-    "cutoff": "—",
+    "params": "未公开",
+    "published": "2026-09-21",
     "released": 1791200129
   },
   {
@@ -502,7 +502,7 @@ window.SITES = [
     "thumb": "thumbs/grok-4-6.png",
     "src": "sites/grok-4-6.html",
     "params": "1500B",
-    "cutoff": "2026-02",
+    "published": "2026-08-12",
     "released": 1786548957
   },
   {
@@ -514,7 +514,7 @@ window.SITES = [
     "thumb": "thumbs/seed-2-1-pro-0915.png",
     "src": "sites/seed-2-1-pro-0915.html",
     "params": "未公开",
-    "cutoff": "—",
+    "published": "未公开",
     "released": 1791194184
   },
   {
@@ -526,7 +526,7 @@ window.SITES = [
     "thumb": "thumbs/seed-2-1-pro-trae.png",
     "src": "sites/seed-2-1-pro-trae.html",
     "params": "~230B",
-    "cutoff": "—",
+    "published": "2026-08-12",
     "released": 1786552176
   },
   {
@@ -538,7 +538,7 @@ window.SITES = [
     "thumb": "thumbs/doubao-expert.png",
     "src": "sites/doubao-expert.html",
     "params": "~200B",
-    "cutoff": "—",
+    "published": "未公开",
     "released": 1766504997
   },
   {
@@ -550,7 +550,7 @@ window.SITES = [
     "thumb": "thumbs/step-5-preview.png",
     "src": "sites/step-5-preview.html",
     "params": "600B(A27B)",
-    "cutoff": "—",
+    "published": "2026-10-08",
     "released": 1791193351
   },
   {
@@ -561,8 +561,8 @@ window.SITES = [
     "channel": "—",
     "thumb": "thumbs/minimax-m3-1.png",
     "src": "sites/minimax-m3-1.html",
-    "params": "—",
-    "cutoff": "—",
+    "params": "未公开",
+    "published": "2026-10-19",
     "released": 1791203158
   },
   {
@@ -574,7 +574,7 @@ window.SITES = [
     "thumb": "thumbs/minimax-m3-wb.png",
     "src": "sites/minimax-m3-wb.html",
     "params": "427B",
-    "cutoff": "—",
+    "published": "2026-05-31",
     "released": 1780245374
   },
   {
@@ -585,8 +585,8 @@ window.SITES = [
     "channel": "—",
     "thumb": "thumbs/mimo-v2-6.png",
     "src": "sites/mimo-v2-6.html",
-    "params": "—",
-    "cutoff": "—",
+    "params": "未公开",
+    "published": "2026-09-21",
     "released": 1791203136
   },
   {
@@ -598,7 +598,7 @@ window.SITES = [
     "thumb": "thumbs/mimo-v2-6-pro.png",
     "src": "sites/mimo-v2-6-pro.html",
     "params": "1T",
-    "cutoff": "—",
+    "published": "2026-09-21",
     "released": 1791203083
   },
   {
@@ -609,8 +609,8 @@ window.SITES = [
     "channel": "—",
     "thumb": "thumbs/spacebunny.png",
     "src": "sites/spacebunny.html",
-    "params": "—",
-    "cutoff": "—",
+    "params": "未公开",
+    "published": "2026-10-19",
     "released": 1791192473
   },
   {
@@ -622,7 +622,7 @@ window.SITES = [
     "thumb": "thumbs/step5preview-1012.png",
     "src": "sites/step5preview-1012.html",
     "params": "600B(A27B)",
-    "cutoff": "—",
+    "published": "2026-10-08",
     "released": 1791817140
   }
 ];
@@ -637,7 +637,7 @@ window.SITES_3D = [
     "thumb": "thumbs/3d-glm-5-3.png",
     "src": "sites/3d-glm-5-3.html",
     "params": "753B",
-    "cutoff": "—",
+    "published": "2026-08-18",
     "released": 1788940260
   },
   {
@@ -649,7 +649,7 @@ window.SITES_3D = [
     "thumb": "thumbs/3d-hy4.png",
     "src": "sites/3d-hy4.html",
     "params": "770B(A49B)",
-    "cutoff": "—",
+    "published": "2026-08-28",
     "released": 1788926335
   },
   {
@@ -661,7 +661,7 @@ window.SITES_3D = [
     "thumb": "thumbs/3d-kimi-k3.png",
     "src": "sites/3d-kimi-k3.html",
     "params": "2780B",
-    "cutoff": "—",
+    "published": "2026-07-16",
     "released": 1788936244
   },
   {
@@ -672,8 +672,8 @@ window.SITES_3D = [
     "channel": "官网",
     "thumb": "thumbs/3d-deepseek-v4-flash.png",
     "src": "sites/3d-deepseek-v4-flash.html",
-    "params": "—",
-    "cutoff": "—",
+    "params": "未公开",
+    "published": "2026-04-24",
     "released": 1788938458
   },
   {
@@ -685,7 +685,7 @@ window.SITES_3D = [
     "thumb": "thumbs/3d-deepseek-v4-pro.png",
     "src": "sites/3d-deepseek-v4-pro.html",
     "params": "685B",
-    "cutoff": "2025-05",
+    "published": "2026-04-24",
     "released": 1788938949
   },
   {
@@ -697,7 +697,7 @@ window.SITES_3D = [
     "thumb": "thumbs/3d-deepseek-v4-1-flash.png",
     "src": "sites/3d-deepseek-v4-1-flash.html",
     "params": "552B(A8B)",
-    "cutoff": "—",
+    "published": "2026-09-10",
     "released": 1789024317
   },
   {
@@ -708,8 +708,8 @@ window.SITES_3D = [
     "channel": "—",
     "thumb": "thumbs/3d-gpt-6.png",
     "src": "sites/3d-gpt-6.html",
-    "params": "—",
-    "cutoff": "2026-04",
+    "params": "未公开",
+    "published": "2026-09-04",
     "released": 1788940375
   },
   {
@@ -721,7 +721,7 @@ window.SITES_3D = [
     "thumb": "thumbs/3d-qwen-3-8-max.png",
     "src": "sites/3d-qwen-3-8-max.html",
     "params": "2450B",
-    "cutoff": "2026-04",
+    "published": "2026-09-03",
     "released": 1788939135
   },
   {
@@ -732,8 +732,8 @@ window.SITES_3D = [
     "channel": "官网",
     "thumb": "thumbs/3d-deepseek-v4-flash-vision.png",
     "src": "sites/3d-deepseek-v4-flash-vision.html",
-    "params": "—",
-    "cutoff": "—",
+    "params": "未公开",
+    "published": "2026-08-21",
     "released": 1788941059
   },
   {
@@ -745,7 +745,7 @@ window.SITES_3D = [
     "thumb": "thumbs/3d-gpt-5-6-sol.png",
     "src": "sites/3d-gpt-5-6-sol.html",
     "params": "~3000B",
-    "cutoff": "2026-02",
+    "published": "2026-07-09",
     "released": 1788939376
   },
   {
@@ -756,8 +756,8 @@ window.SITES_3D = [
     "channel": "—",
     "thumb": "thumbs/3d-gpt-5-6-luna.png",
     "src": "sites/3d-gpt-5-6-luna.html",
-    "params": "—",
-    "cutoff": "2026-02",
+    "params": "未公开",
+    "published": "2026-07-09",
     "released": 1788940112
   },
   {
@@ -769,7 +769,7 @@ window.SITES_3D = [
     "thumb": "thumbs/3d-glm-5-3-scene.png",
     "src": "sites/3d-glm-5-3-scene.html",
     "params": "753B",
-    "cutoff": "—",
+    "published": "2026-08-18",
     "released": 1788937873
   }
 ];

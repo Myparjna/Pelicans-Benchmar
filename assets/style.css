@@ -391,8 +391,8 @@ body {
   padding: 3px 10px;
 }
 
-/* 知识截止日期徽标 */
-.cutoff-badge {
+/* 模型发布时间徽标 */
+.published-badge {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
@@ -405,7 +405,7 @@ body {
   border: 1px solid #ddd6fe;
   white-space: nowrap;
 }
-#viewerCutoff.cutoff-badge {
+#viewerPublished.published-badge {
   font-size: 12px;
   padding: 3px 10px;
 }
